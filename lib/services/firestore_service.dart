@@ -47,7 +47,7 @@ class FirestoreService {
         .collection('users')
         .doc(userId)
         .collection('transactions')
-        .add(transaction.toMap());
+        .add(data);
   }
 
   // Update transaction

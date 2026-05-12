@@ -341,41 +341,55 @@ class _AddTransactionViewState extends State<AddTransactionView> {
     if (_formKey.currentState!.validate()) {
       setState(() => _isLoading = true);
 
-      final cvm = Provider.of<CurrencyViewModel>(context, listen: false);
+      try {
+        final cvm = Provider.of<CurrencyViewModel>(context, listen: false);
 
-      TransactionModel newTx = TransactionModel(
-        id: '',
-        title: _titleController.text.trim(),
-        amount: double.parse(_amountController.text.trim()),
-        date: _selectedDate,
-        category: _selectedCategory,
-        type: _selectedType,
-        currency: cvm.baseCurrency,
-      );
+        TransactionModel newTx = TransactionModel(
+          id: '',
+          title: _titleController.text.trim(),
+          amount: double.parse(_amountController.text.trim()),
+          date: _selectedDate,
+          category: _selectedCategory,
+          type: _selectedType,
+          currency: cvm.baseCurrency,
+        );
 
-      await vm.addTransaction(newTx);
+        await vm.addTransaction(newTx);
 
-      if (mounted) {
-        setState(() => _isLoading = false);
-        
-        final settings = Provider.of<SettingsViewModel>(context, listen: false);
-        if (settings.notificationsEnabled) {
-          scaffoldMessengerKey.currentState?.showSnackBar(
+        if (mounted) {
+          setState(() => _isLoading = false);
+          
+          final settings = Provider.of<SettingsViewModel>(context, listen: false);
+          if (settings.notificationsEnabled) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: const Text('Transaction saved successfully!'),
+                backgroundColor: AppTheme.successColor,
+                behavior: SnackBarBehavior.floating,
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+              ),
+            );
+          }
+
+          if (Navigator.canPop(context)) {
+            Navigator.pop(context);
+          } else {
+            _titleController.clear();
+            _amountController.clear();
+            setState(() => _selectedDate = DateTime.now());
+          }
+        }
+      } catch (e) {
+        if (mounted) {
+          setState(() => _isLoading = false);
+          ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: const Text('Transaction saved successfully!'),
-              backgroundColor: AppTheme.successColor,
+              content: Text('Failed to save transaction: $e'),
+              backgroundColor: AppTheme.errorColor,
               behavior: SnackBarBehavior.floating,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
             ),
           );
-        }
-
-        if (Navigator.canPop(context)) {
-          Navigator.pop(context);
-        } else {
-          _titleController.clear();
-          _amountController.clear();
-          setState(() => _selectedDate = DateTime.now());
         }
       }
     }
