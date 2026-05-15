@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'dashboard_view.dart';
-import 'transactions_view.dart';
-import 'add_transaction_view.dart';
-import 'reports_view.dart';
-import 'profile_view.dart';
-import '../utils/theme.dart';
+import '../../transactions/views/transactions_view.dart';
+import '../../transactions/views/add_transaction_view.dart';
+import '../../reports/views/reports_view.dart';
+import '../../user/views/profile_view.dart';
+import '../../../core/utils/theme.dart';
 
 class HomeView extends StatefulWidget {
   const HomeView({Key? key}) : super(key: key);

@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:intl/intl.dart';
 import 'package:fl_chart/fl_chart.dart';
-import '../models/transaction_model.dart';
-import '../viewmodels/transaction_viewmodel.dart';
-import '../viewmodels/auth_viewmodel.dart';
-import '../viewmodels/currency_viewmodel.dart';
-import '../utils/theme.dart';
-import '../utils/category_utils.dart';
-import 'add_transaction_view.dart';
+import '../../transactions/models/transaction_model.dart';
+import '../../transactions/viewmodels/transaction_viewmodel.dart';
+import '../../auth/viewmodels/auth_viewmodel.dart';
+import '../../../core/viewmodels/currency_viewmodel.dart';
+import '../../../core/utils/theme.dart';
+import '../../../core/utils/category_utils.dart';
+import '../../transactions/views/add_transaction_view.dart';
 
 class DashboardView extends StatelessWidget {
   const DashboardView({Key? key}) : super(key: key);

@@ -3,7 +3,7 @@ import 'package:encrypt/encrypt.dart';
 class EncryptionService {
   // 32-byte key for AES encryption (normally you'd generate this securely and store in secure storage)
   static final Key _key = Key.fromUtf8('my32lengthsupersecretnooneknows1'); 
-  static final IV _iv = IV.fromLength(16);
+  static final IV _iv = IV.fromUtf8('my16lengthiv1234'); // Fixed IV for consistency across restarts
   static final Encrypter _encrypter = Encrypter(AES(_key));
 
   static String encrypt(String plainText) {

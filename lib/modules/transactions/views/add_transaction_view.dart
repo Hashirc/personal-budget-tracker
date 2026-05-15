@@ -3,11 +3,11 @@ import 'package:provider/provider.dart';
 import 'package:intl/intl.dart';
 import '../models/transaction_model.dart';
 import '../viewmodels/transaction_viewmodel.dart';
-import '../viewmodels/currency_viewmodel.dart';
-import '../viewmodels/settings_viewmodel.dart';
-import '../utils/theme.dart';
-import '../utils/category_utils.dart';
-import '../main.dart';
+import '../../../core/viewmodels/currency_viewmodel.dart';
+import '../../user/viewmodels/settings_viewmodel.dart';
+import '../../../core/utils/theme.dart';
+import '../../../core/utils/category_utils.dart';
+import '../../../main.dart';
 import 'scan_view.dart';
 
 class AddTransactionView extends StatefulWidget {

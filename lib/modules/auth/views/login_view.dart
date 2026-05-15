@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../viewmodels/auth_viewmodel.dart';
-import '../utils/theme.dart';
+import '../../../core/utils/theme.dart';
 import 'register_view.dart';
-import 'home_view.dart';
+import '../../dashboard/views/home_view.dart';
 
 class LoginView extends StatefulWidget {
   const LoginView({Key? key}) : super(key: key);

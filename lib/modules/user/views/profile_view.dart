@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../viewmodels/auth_viewmodel.dart';
-import '../viewmodels/currency_viewmodel.dart';
+import '../../auth/viewmodels/auth_viewmodel.dart';
+import '../../../core/viewmodels/currency_viewmodel.dart';
 import '../viewmodels/settings_viewmodel.dart';
-import '../utils/theme.dart';
-import 'auth_wrapper.dart';
+import '../../../core/utils/theme.dart';
+import '../../auth/views/auth_wrapper.dart';
 
 class ProfileView extends StatefulWidget {
   const ProfileView({Key? key}) : super(key: key);

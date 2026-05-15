@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../viewmodels/auth_viewmodel.dart';
-import 'home_view.dart';
-import '../utils/theme.dart';
+import '../../dashboard/views/home_view.dart';
+import '../../../core/utils/theme.dart';
 
 class RegisterView extends StatefulWidget {
   const RegisterView({Key? key}) : super(key: key);

@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:intl/intl.dart';
-import '../models/transaction_model.dart';
-import '../viewmodels/transaction_viewmodel.dart';
-import '../viewmodels/currency_viewmodel.dart';
-import '../utils/theme.dart';
-import '../utils/category_utils.dart';
+import '../../transactions/models/transaction_model.dart';
+import '../../transactions/viewmodels/transaction_viewmodel.dart';
+import '../../../core/viewmodels/currency_viewmodel.dart';
+import '../../../core/utils/theme.dart';
+import '../../../core/utils/category_utils.dart';
 
 class ReportsView extends StatelessWidget {
   const ReportsView({Key? key}) : super(key: key);

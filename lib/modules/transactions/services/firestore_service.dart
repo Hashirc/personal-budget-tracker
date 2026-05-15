@@ -2,7 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import '../models/transaction_model.dart';
-import '../services/encryption_service.dart';
+import '../../../core/services/encryption_service.dart';
 
 class FirestoreService {
   FirebaseFirestore get _db => FirebaseFirestore.instance;
@@ -40,8 +40,8 @@ class FirestoreService {
     if (userId == null) return;
     
     final data = transaction.toMap();
-    // Encrypt title before saving
-    data['title'] = EncryptionService.encrypt(data['title']);
+    // Removed encryption for title to ensure readability
+    // data['title'] = EncryptionService.encrypt(data['title']);
 
     await _db
         .collection('users')
@@ -55,8 +55,8 @@ class FirestoreService {
     if (userId == null) return;
 
     final data = transaction.toMap();
-    // Encrypt title before saving
-    data['title'] = EncryptionService.encrypt(data['title']);
+    // Removed encryption for title to ensure readability
+    // data['title'] = EncryptionService.encrypt(data['title']);
 
     await _db
         .collection('users')

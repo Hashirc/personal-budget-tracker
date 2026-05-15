@@ -3,12 +3,12 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:provider/provider.dart';
 
 import 'firebase_options.dart';
-import 'viewmodels/auth_viewmodel.dart';
-import 'viewmodels/transaction_viewmodel.dart';
-import 'viewmodels/currency_viewmodel.dart';
-import 'viewmodels/settings_viewmodel.dart';
-import 'views/auth_wrapper.dart';
-import 'utils/theme.dart';
+import 'modules/auth/viewmodels/auth_viewmodel.dart';
+import 'modules/transactions/viewmodels/transaction_viewmodel.dart';
+import 'core/viewmodels/currency_viewmodel.dart';
+import 'modules/user/viewmodels/settings_viewmodel.dart';
+import 'modules/auth/views/auth_wrapper.dart';
+import 'core/utils/theme.dart';
 
 final GlobalKey<ScaffoldMessengerState> scaffoldMessengerKey = GlobalKey<ScaffoldMessengerState>();
 
